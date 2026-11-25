@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ projet.nom }} - TaskLinker{% endblock %}
+{% block page_title %}{{ projet.nom }}{% endblock %}
+
+{% block body %}
+    <div class="flex-header" style="transform: none; margin-bottom: 35px; flex-wrap: wrap;">
+        <div class="user-list" aria-label="Membres du projet">
+            {% for employe in projet.employes %}
+                <div class="avatar" title="{{ employe.prenom }} {{ employe.nom }}">
+                    {{ employe.prenom|slice(0, 1)|upper }}{{ employe.nom|slice(0, 1)|upper }}
+                </div>
+            {% else %}
+                <span style="color: #1C5B50; font-size: 14px;">Aucun membre associé</span>
+            {% endfor %}
+        </div>
+        <a class="button" href="{{ path('app_projet_edit', { id: projet.id }) }}">Modifier</a>
+    </div>
+
+    <div id="tasks-container">
+        {% for statut in ['To Do', 'Doing', 'Done'] %}
+            <div class="task-column">
+                <h2>{{ statut }}</h2>
+                <div class="tasks-list">
+                    {% for tache in projet.taches %}
+                        {% if tache.statut == statut %}
+                            {# La fiche de modification d'une tâche sera reliée plus tard. #}
+                            <a class="task" aria-disabled="true">
+                                <h3>{{ tache.titre }}</h3>
+                                {% if tache.description %}
+                                    <p>{{ tache.description }}</p>
+                                {% endif %}
+                                <div class="task-infos">
+                                    {% if tache.deadline %}
+                                        <div class="task-deadline">
+                                            <i class="fa-regular fa-calendar"></i>
+                                            {{ tache.deadline|date('d/m/Y') }}
+                                        </div>
+                                    {% endif %}
+                                    {% if tache.employe %}
+                                        <div class="mini-user" title="{{ tache.employe.prenom }} {{ tache.employe.nom }}">
+                                            {{ tache.employe.prenom|slice(0, 1)|upper }}{{ tache.employe.nom|slice(0, 1)|upper }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                    {# Le lien « Ajouter une tâche » sera ajouté avec TacheController. #}
+                    <span class="task-add" style="display: block; margin-top: 25px; margin-left: 18px; font-size: 14px;">+ Ajouter une tâche (à venir)</span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,4 +1,3 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Projets - TaskLinker{% endblock %}
@@ -7,25 +6,35 @@
 
 {% block body %}
 
+    {% for message in app.flashes('success') %}
+        <p role="status">{{ message }}</p>
+    {% endfor %}
+
     <div id="projects-container">
 
         {% for projet in projets %}
 
             <article class="card-project">
 
-                <a href="#">
+                <a href="{{ path('app_projet_show', { id: projet.id }) }}">
                     <h2>{{ projet.nom }}</h2>
                 </a>
 
                 <div class="card-project-icons">
 
-                    <a href="#" title="Modifier">
+                    <a href="{{ path('app_projet_edit', { id: projet.id }) }}" title="Modifier le projet" aria-label="Modifier {{ projet.nom }}">
                         <i class="fa-solid fa-pen"></i>
                     </a>
 
-                    <a href="#" title="Archiver">
-                        <i class="fa-solid fa-trash"></i>
-                    </a>
+                    <form action="{{ path('app_projet_archive', { id: projet.id }) }}" method="post"
+                          style="width: auto; margin: 0;"
+                          onsubmit="return confirm('Archiver ce projet ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('archive_projet_' ~ projet.id) }}">
+                        <button type="submit" title="Archiver le projet" aria-label="Archiver {{ projet.nom }}"
+                                style="background: none; border: 0; padding: 0; cursor: pointer; color: #E14343;">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </form>
 
                 </div>
 
@@ -38,7 +47,7 @@
         {% endfor %}
 
         <article class="card-project">
-            <a href="#">
+            <a href="{{ path('app_projet_new') }}">
                 <i class="fa-solid fa-circle-plus add-project-icon"></i>
                 <h2>Ajouter un projet</h2>
             </a>
