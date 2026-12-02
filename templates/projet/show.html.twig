@@ -24,8 +24,7 @@
                 <div class="tasks-list">
                     {% for tache in projet.taches %}
                         {% if tache.statut == statut %}
-                            {# La fiche de modification d'une tâche sera reliée plus tard. #}
-                            <a class="task" aria-disabled="true">
+                            <a class="task" href="{{ path('app_tache_edit', { id: tache.id }) }}" title="Modifier cette tâche">
                                 <h3>{{ tache.titre }}</h3>
                                 {% if tache.description %}
                                     <p>{{ tache.description }}</p>
@@ -46,8 +45,7 @@
                             </a>
                         {% endif %}
                     {% endfor %}
-                    {# Le lien « Ajouter une tâche » sera ajouté avec TacheController. #}
-                    <span class="task-add" style="display: block; margin-top: 25px; margin-left: 18px; font-size: 14px;">+ Ajouter une tâche (à venir)</span>
+                    <a href="{{ path('app_tache_new', { id: projet.id }) }}" class="task-add">+ Ajouter une tâche</a>
                 </div>
             </div>
         {% endfor %}

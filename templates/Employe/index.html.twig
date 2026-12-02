@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Employés - TaskLinker{% endblock %}
+{% block page_title %}Équipe{% endblock %}
+
+{% block body %}
+    <div class="flex-header" style="transform: none; margin-bottom: 30px; flex-wrap: wrap; gap: 12px;">
+        <p style="margin: 0;">Liste des membres de l'équipe</p>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <p role="status" style="padding: 12px 16px; background: #e6f4ec; border-radius: 6px; color: #1c5b50; margin-bottom: 18px;">
+            {{ message }}
+        </p>
+    {% endfor %}
+
+    {% if employes is empty %}
+        <p>Aucun employé enregistré pour le moment.</p>
+    {% else %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #d5e0dc;">
+                        <th scope="col" style="padding: 14px;">Employé</th>
+                        <th scope="col" style="padding: 14px;">Statut</th>
+                        <th scope="col" style="padding: 14px;">Projets</th>
+                        <th scope="col" style="padding: 14px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for employe in employes %}
+                        <tr style="border-bottom: 1px solid #e6ece9;">
+                            <td style="padding: 14px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span class="avatar" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                        {{ employe.prenom|slice(0, 1)|upper }}{{ employe.nom|slice(0, 1)|upper }}
+                                    </span>
+                                    <span>
+                                        <strong>{{ employe.prenom }} {{ employe.nom }}</strong><br>
+                                        <a href="mailto:{{ employe.email }}" style="font-size: 13px;">{{ employe.email }}</a>
+                                    </span>
+                                </div>
+                            </td>
+                            <td style="padding: 14px;">{{ employe.statut }}</td>
+                            <td style="padding: 14px;">
+                                {% for projet in employe.projets %}
+                                    {{ projet.nom }}{% if not loop.last %}, {% endif %}
+                                {% else %}
+                                    Aucun
+                                {% endfor %}
+                            </td>
+                            <td style="padding: 14px;">
+                                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
+                                    <a class="button" href="{{ path('app_employe_edit', {id: employe.id}) }}">Modifier</a>
+                                    <form action="{{ path('app_employe_delete', {id: employe.id}) }}" method="post" style="margin: 0;" onsubmit="return confirm('Supprimer {{ (employe.prenom ~ ' ' ~ employe.nom)|e('js') }} ? Ses tâches et ses projets seront conservés.');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_employe_' ~ employe.id) }}">
+                                        <button type="submit" style="background: none; border: 0; padding: 6px 0; color: #b42318; text-decoration: underline; cursor: pointer; font: inherit;">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

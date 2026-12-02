@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ employe.prenom }} {{ employe.nom }} - TaskLinker{% endblock %}
+{% block page_title %}Modifier un employé{% endblock %}
+
+{% block body %}
+    <div style="margin-bottom: 22px;">
+        <a href="{{ path('app_employe_index') }}">← Retour à l'équipe</a>
+    </div>
+
+    <h2 style="margin-bottom: 22px;">{{ employe.prenom }} {{ employe.nom }}</h2>
+
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <div class="flex-form">
+            {{ form_row(form.nom) }}
+            {{ form_row(form.prenom) }}
+        </div>
+        {{ form_row(form.email) }}
+        <div class="flex-form">
+            {{ form_row(form.dateArrivee) }}
+            {{ form_row(form.statut) }}
+        </div>
+        <br>
+        <button type="submit" class="button button-submit">Enregistrer les modifications</button>
+    {{ form_end(form) }}
+{% endblock %}

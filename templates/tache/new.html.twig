@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une tâche - TaskLinker{% endblock %}
+{% block page_title %}Créer une tâche{% endblock %}
+
+{% block body %}
+    <div style="margin-bottom: 20px;">
+        <a href="{{ path('app_projet_show', { id: projet.id }) }}">← Retour au projet {{ projet.nom }}</a>
+    </div>
+
+    {{ form_start(form) }}
+        {{ form_row(form.titre) }}
+        {{ form_row(form.description) }}
+        <div class="flex-form">
+            {{ form_row(form.deadline) }}
+            {{ form_row(form.statut) }}
+        </div>
+        {{ form_row(form.employe) }}
+        <br>
+        <button type="submit" class="button button-submit">Ajouter</button>
+    {{ form_end(form) }}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une tâche - TaskLinker{% endblock %}
+{% block page_title %}Modifier une tâche{% endblock %}
+
+{% block body %}
+    <div style="margin-bottom: 20px;">
+        <a href="{{ path('app_projet_show', { id: projet.id }) }}">← Retour au projet {{ projet.nom }}</a>
+    </div>
+
+    <h2 style="margin-bottom: 22px;">{{ tache.titre }}</h2>
+
+    {{ form_start(form) }}
+        {{ form_row(form.titre) }}
+        {{ form_row(form.description) }}
+        <div class="flex-form">
+            {{ form_row(form.deadline) }}
+            {{ form_row(form.statut) }}
+        </div>
+        {{ form_row(form.employe) }}
+        <br>
+        <button type="submit" class="button button-submit">Enregistrer les modifications</button>
+    {{ form_end(form) }}
+
+    {# Formulaire de suppression distinct du formulaire de modification. #}
+    <div style="margin-top: 30px; padding-top: 22px; border-top: 1px solid #dddddd;">
+        <form method="post"
+              action="{{ path('app_tache_delete', { id: tache.id }) }}"
+              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement cette tâche ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete_tache_' ~ tache.id) }}">
+            <button type="submit" class="button" style="background: #b42318; color: white; border: 0; cursor: pointer;">
+                Supprimer la tâche
+            </button>
+        </form>
+    </div>
+{% endblock %}

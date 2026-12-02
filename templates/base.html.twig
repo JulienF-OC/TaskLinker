@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -14,6 +13,9 @@
 </head>
 
 <body>
+    {% set current_route = app.request.attributes.get('_route')|default('') %}
+    {% set equipe_active = current_route starts with 'app_employe' %}
+
     <div id="main-container">
 
         <nav>
@@ -22,15 +24,15 @@
             </a>
 
             <ul id="main-menu">
-                <li class="active">
-                    <a href="{{ path('app_home') }}">
+                <li{% if not equipe_active %} class="active"{% endif %}>
+                    <a href="{{ path('app_home') }}"{% if not equipe_active %} aria-current="page"{% endif %}>
                         <i class="fa-solid fa-list-check"></i>
                         Projets
                     </a>
                 </li>
 
-                <li>
-                    <a href="#">
+                <li{% if equipe_active %} class="active"{% endif %}>
+                    <a href="{{ path('app_employe_index') }}"{% if equipe_active %} aria-current="page"{% endif %}>
                         <i class="fa-regular fa-user"></i>
                         Équipe
                     </a>
