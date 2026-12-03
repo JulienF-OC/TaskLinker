@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Statut;
 use App\Entity\Tache;
 use App\Form\TacheType;
 use App\Repository\ProjetRepository;
@@ -28,7 +29,12 @@ final class TacheController extends AbstractController
 
         $tache = new Tache();
         $tache->setProjet($projet);
-        $tache->setStatut('To Do');
+        // Le statut est maintenant une entité Doctrine, pas une chaîne de texte.
+        $statutInitial = $entityManager->getRepository(Statut::class)->findOneBy(['nom' => 'To Do']);
+        if (!$statutInitial) {
+            throw new \LogicException('Statut To Do introuvable : exécutez la migration des statuts.');
+        }
+        $tache->setStatut($statutInitial);
 
         $form = $this->createForm(TacheType::class, $tache, ['projet' => $projet]);
         $form->handleRequest($request);

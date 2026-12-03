@@ -23,8 +23,10 @@ class Tache
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $deadline = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $statut = null;
+    // Une tâche appartient à un statut ; un statut peut concerner plusieurs tâches.
+    #[ORM\ManyToOne(inversedBy: 'taches')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Statut $statut = null;
 
     #[ORM\ManyToOne(inversedBy: 'taches')]
     #[ORM\JoinColumn(nullable: false)]
@@ -72,12 +74,12 @@ class Tache
         return $this;
     }
 
-    public function getStatut(): ?string
+    public function getStatut(): ?Statut
     {
         return $this->statut;
     }
 
-    public function setStatut(string $statut): static
+    public function setStatut(?Statut $statut): static
     {
         $this->statut = $statut;
         return $this;

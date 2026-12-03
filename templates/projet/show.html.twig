@@ -23,7 +23,7 @@
                 <h2>{{ statut }}</h2>
                 <div class="tasks-list">
                     {% for tache in projet.taches %}
-                        {% if tache.statut == statut %}
+                        {% if tache.statut and tache.statut.nom == statut %}
                             <a class="task" href="{{ path('app_tache_edit', { id: tache.id }) }}" title="Modifier cette tâche">
                                 <h3>{{ tache.titre }}</h3>
                                 {% if tache.description %}

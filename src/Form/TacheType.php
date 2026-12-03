@@ -4,10 +4,10 @@ namespace App\Form;
 
 use App\Entity\Employe;
 use App\Entity\Projet;
+use App\Entity\Statut;
 use App\Entity\Tache;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -41,13 +41,12 @@ class TacheType extends AbstractType
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
             ])
-            ->add('statut', ChoiceType::class, [
+            ->add('statut', EntityType::class, [
+                'class' => Statut::class,
+                'choice_label' => 'nom',
                 'label' => 'Statut',
-                'choices' => [
-                    'To Do' => 'To Do',
-                    'Doing' => 'Doing',
-                    'Done' => 'Done',
-                ],
+                'required' => true,
+                'constraints' => [new Assert\NotNull(message: 'Le statut est obligatoire.')],
             ])
             ->add('employe', EntityType::class, [
                 'class' => Employe::class,
@@ -61,9 +60,7 @@ class TacheType extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults([
-            'data_class' => Tache::class,
-        ]);
+        $resolver->setDefaults(['data_class' => Tache::class]);
         $resolver->setRequired('projet');
         $resolver->setAllowedTypes('projet', Projet::class);
     }
